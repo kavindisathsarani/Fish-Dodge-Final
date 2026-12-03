@@ -1,7 +1,6 @@
 # Fish Dodge: Count to Survive
 
 CIS045-3 Distributed Service Architectures - Assignment 1.
-**Name:** [Don Kavindi Sathsarani Manimendra] | **Student ID:** [2620892]
 A 2D underwater game (10 progressively challenging levels) with fish food collectibles and a Fish Count mini-game powered by the Fish Game API.
 Plain HTML + CSS + JavaScript (ES modules). No build step, no framework.
 
