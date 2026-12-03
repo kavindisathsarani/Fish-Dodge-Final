@@ -83,7 +83,7 @@ It receives an image URL and solution count. The raw response is printed in DevT
 | `js/ui.js` | HUD, menu statistics, leaderboard DOM rendering, live hints | High Cohesion |
 | `js/validation.js` | Reusable username/password validation rules | High Cohesion |
 
-### Key Viva Discussion Points:
+### Key Points:
 1. **Low Coupling & High Cohesion:** `game.js` contains no DOM references or database calls; it interacts strictly with canvas and emits events through `events.js`. Data generation (`levels.js`) and score calculations (`scoring.js`) are pure modules.
 2. **Event-Driven Programming:** Custom event bus decouples systems (e.g. `food-collected`, `life-lost`, `out-of-lives`, `level-complete`). UI and audio hooks react asynchronously without direct function coupling.
 3. **Interoperability:** Integration with the external REST Fish Game API via asynchronous HTTP fetch with JSON parsing, alongside Supabase BaaS (PostgREST API and RPC calls).
