@@ -9,14 +9,13 @@ ES modules require an HTTP origin rather than `file://`:
 - **VS Code:** install "Live Server", right-click `index.html` > *Open with Live Server*, or
 - **Terminal:** `npm start` (runs `npx serve . -l 5173`), then open http://localhost:5173
 
-With empty Supabase settings the game runs in **local mode**: accounts and progress are saved in localStorage (passwords hashed with salted SHA-256).
-
 ## 2. Switch to Supabase
 1. Supabase dashboard > **SQL Editor** > paste `supabase/schema.sql` > Run (creates the 3 base tables: `profiles`, `player_progress`, `game_runs` + RLS).
 2. Run `supabase/leaderboard.sql` > Run (adds the `get_leaderboard()` function and permission to display usernames on the global board).
 3. Run `supabase/delete_account.sql` > Run (adds the `delete_my_account()` function for player account deletion).
-4. **Authentication > Providers > Email**: turn **OFF "Confirm email"** (players log in with a username, not email).
-5. **Project Settings > API**: copy Project URL and publishable/anon key into `js/config.js`.
+4. Run `supabase/fix_new_players.sql` > Run (auto-creates profile and progress rows for new signups, repairs existing players missing them, and updates `get_leaderboard()` so no player is hidden from the board).
+5. **Authentication > Providers > Email**: turn **OFF "Confirm email"** (players log in with a username, not email).
+6. **Project Settings > API**: copy Project URL and publishable/anon key into `js/config.js`.
 
 Usernames map to `username@fishdodge.app` internally for Supabase Auth.
 
@@ -34,7 +33,7 @@ It receives an image URL and solution count. The raw response is printed in DevT
   - Correct Fish Count mini-game answer: +50 points
 - **Life System:** 3 lives per run. Rock collision triggers screen-shake, red flash, -1 life, and glides the fish back to the last cleared checkpoint (a short smooth rewind) with 1.6s invulnerability.
 - **Fish Count Mini-Game:** At 0 lives, players solve a 60-second counting challenge from the Fish Game API. Correct answer restores all 3 lives and restarts the level from the beginning with a +50 bonus.
-- **Global Leaderboard:** Ranks all registered players by highest achieved score, displaying ranks with medals (🥇🥈🥉), highlighting the current user, and showing total registered players.
+- **Global Leaderboard:** Ranks all registered players by highest achieved score, displaying ranks with medals, highlighting the current user, and showing total registered players.
 - **Account & Security:** Password updates handled in a dedicated modal with show/hide password toggles and live validation. Account deletion requires explicit typing of "DELETE".
 - **Viva Demo / Dev Mode:** Hold **Shift + D** on the Main Menu to toggle a developer level selector allowing direct jumps to any level (1–10).
 
@@ -66,20 +65,6 @@ It receives an image URL and solution count. The raw response is printed in DevT
 3. **Interoperability:** Integration with the external REST Fish Game API via asynchronous HTTP fetch with JSON parsing, alongside Supabase BaaS (PostgREST API and RPC calls).
 4. **Virtual Identity:** User accounts, encrypted authentication, Row Level Security (RLS) policies ensuring players only modify their own records, and RPC-based public leaderboards without exposing privileged database keys.
 
-## 6. Verification Checklist
-- [x] Register new account with validation hints
-- [x] Login with show/hide password toggle
-- [x] Collect glowing fish food (+50 score + particles)
-- [x] Rock collision screen-shake and life deduction
-- [x] Out-of-lives triggers Fish Count mini-game
-- [x] Correct count restores 3 lives and restarts level (+50 pts)
-- [x] Global leaderboard displays ranks, medals, and highlights user
-- [x] Password update modal functions with validation
-- [x] Account deletion with "DELETE" confirmation
-- [x] Shift + D dev shortcut for quick level demonstration
-
-## v5 – reference-art look
-- New backgrounds `assets/bg-login.jpg`, `bg-menu.jpg`, `bg-ocean.jpg` (+ tall `-m` versions for phones), cut from the reference images.
-- New logo `assets/logo.webp` on sign-in, register and home.
-- Frosted-glass cards, glossy pill buttons, glass frame around the game canvas. All game logic, ids and data-actions unchanged.
-
+## 6. Project Links
+- **Demo video (Google Drive):** [Watch the demo video](https://drive.google.com/file/d/1wzaIw0OCikbgBBsQ7JvhYPjw8pXrGaDQ/view?usp=sharing)
+- **Live deployment (Vercel):** [Play Fish Dodge]()
