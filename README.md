@@ -9,13 +9,35 @@ ES modules require an HTTP origin rather than `file://`:
 - **VS Code:** install "Live Server", right-click `index.html` > *Open with Live Server*, or
 - **Terminal:** `npm start` (runs `npx serve . -l 5173`), then open http://localhost:5173
 
-## 2. Switch to Supabase
-1. Supabase dashboard > **SQL Editor** > paste `supabase/schema.sql` > Run (creates the 3 base tables: `profiles`, `player_progress`, `game_runs` + RLS).
-2. Run `supabase/leaderboard.sql` > Run (adds the `get_leaderboard()` function and permission to display usernames on the global board).
-3. Run `supabase/delete_account.sql` > Run (adds the `delete_my_account()` function for player account deletion).
-4. Run `supabase/fix_new_players.sql` > Run (auto-creates profile and progress rows for new signups, repairs existing players missing them, and updates `get_leaderboard()` so no player is hidden from the board).
-5. **Authentication > Providers > Email**: turn **OFF "Confirm email"** (players log in with a username, not email).
-6. **Project Settings > API**: copy Project URL and publishable/anon key into `js/config.js`.
+## 2. Set up Supabase
+
+### Create a project
+1. Go to https://supabase.com, sign in and click **New project**.
+2. Choose a name, set a database password and pick the nearest region, then wait for it to finish setting up.
+
+### Create the database
+Open **SQL Editor** in the Supabase dashboard. For each file below, paste its contents and click **Run**, in this order:
+1. `supabase/schema.sql` (creates the 3 base tables: `profiles`, `player_progress`, `game_runs` + RLS).
+2. `supabase/leaderboard.sql` (adds the `get_leaderboard()` function and permission to display usernames on the global board).
+3. `supabase/delete_account.sql` (adds the `delete_my_account()` function for player account deletion).
+4. `supabase/fix_new_players.sql` (auto-creates profile and progress rows for new signups, repairs existing players missing them, and updates `get_leaderboard()` so no player is hidden from the board).
+
+### Turn off email confirmation
+Go to **Authentication > Providers > Email** and turn **OFF "Confirm email"**. Players log in with a username, not a real email address.
+
+### Connect the game to your project
+1. Go to **Project Settings > API**.
+2. Copy the **Project URL** and the **publishable (anon) key**.
+3. Open `js/config.js` and paste them in:
+
+   ```js
+   export const SUPABASE_URL = "https://YOUR-PROJECT-ID.supabase.co";
+   export const SUPABASE_ANON_KEY = "YOUR-PUBLISHABLE-KEY";
+   ```
+
+4. Save the file and reload the game. Registering a new account should now create a player in **Authentication > Users**.
+
+> Only use the **publishable (anon)** key in `config.js`. Never put the `service_role` key in the project. It must stay private.
 
 Usernames map to `username@fishdodge.app` internally for Supabase Auth.
 
