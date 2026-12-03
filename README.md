@@ -91,7 +91,7 @@ It receives an image URL and solution count. The raw response is printed in DevT
 
 ## 6. Project Links
 - **Demo video (Google Drive):** [Watch the demo video](https://drive.google.com/file/d/1wzaIw0OCikbgBBsQ7JvhYPjw8pXrGaDQ/view?usp=sharing)
-- **Live deployment (Vercel):** [Play Fish Dodge]()
+- **Live deployment (Vercel):** [Play Fish Dodge](https://fish-dodge-game.vercel.app/)
 
 ## 7. References and Acknowledgements
 - Fish Game API by Marc Conrad: https://marcconrad.com/uob/fish/doc.php
