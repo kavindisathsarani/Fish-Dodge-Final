@@ -1,6 +1,7 @@
 # Fish Dodge: Count to Survive
 
 CIS045-3 Distributed Service Architectures - Assignment 1.
+**Name:** [Don Kavindi Sathsarani Manimendra] | **Student ID:** [2620892]
 A 2D underwater game (10 progressively challenging levels) with fish food collectibles and a Fish Count mini-game powered by the Fish Game API.
 Plain HTML + CSS + JavaScript (ES modules). No build step, no framework.
 
@@ -10,6 +11,7 @@ ES modules require an HTTP origin rather than `file://`:
 - **Terminal:** `npm start` (runs `npx serve . -l 5173`), then open http://localhost:5173
 
 ## 2. Set up Supabase
+> The submitted version is already connected to Supabase. Follow these steps only to use your own project.
 
 ### Create a project
 1. Go to https://supabase.com, sign in and click **New project**.
@@ -90,3 +92,7 @@ It receives an image URL and solution count. The raw response is printed in DevT
 ## 6. Project Links
 - **Demo video (Google Drive):** [Watch the demo video](https://drive.google.com/file/d/1wzaIw0OCikbgBBsQ7JvhYPjw8pXrGaDQ/view?usp=sharing)
 - **Live deployment (Vercel):** [Play Fish Dodge]()
+
+## 7. References and Acknowledgements
+- Fish Game API by Marc Conrad: https://marcconrad.com/uob/fish/doc.php
+- Supabase (authentication and database): https://supabase.com/docs
